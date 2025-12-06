@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { Send, CheckCircle, AlertCircle, Sparkles, MessageSquare } from 'lucide-react';
-import { supabase } from '../lib/supabase';
 import { motion } from 'framer-motion';
 
 export default function ContactForm() {
@@ -22,21 +21,8 @@ export default function ContactForm() {
     setStatus('loading');
     setErrorMessage('');
 
-    try {
-      const { error } = await supabase.from('contact_leads').insert([{
-        name: formData.name, email: formData.email, whatsapp: formData.whatsapp, message: formData.message
-      }]);
-      if (error) throw error;
-      setStatus('success');
-      setFormData({ name: '', email: '', whatsapp: '', message: '' });
-      setTimeout(() => setStatus('idle'), 5000);
-    } catch (error) {
-      console.error(error);
-      setStatus('error');
-      setErrorMessage('Hubo un error al enviar. Por favor, intenta nuevamente.');
-      setTimeout(() => setStatus('idle'), 5000);
     }
-  };
+    
 
   return (
     <section id="contact-form" className="relative py-24 overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800">
