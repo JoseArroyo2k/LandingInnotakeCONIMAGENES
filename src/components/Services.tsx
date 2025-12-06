@@ -62,7 +62,7 @@ export default function Services() {
 
   return (
     <section id="servicios" className="relative bg-white py-24 overflow-hidden">
-       <div className="absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-blue-50 to-transparent pointer-events-none"></div>
+      <div className="absolute top-0 inset-x-0 h-64 bg-gradient-to-b from-blue-50 to-transparent pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
@@ -79,15 +79,15 @@ export default function Services() {
           {services.map((service) => {
             const isActive = activeService === service.id;
             const Icon = service.icon;
-            
+
             return (
               <motion.div
                 key={service.id}
                 layout
                 onClick={() => setActiveService(isActive ? null : service.id)}
                 className={`relative rounded-3xl overflow-hidden cursor-pointer transition-all duration-500 ease-in-out border-2
-                  ${isActive 
-                    ? 'lg:flex-[3] bg-blue-50 border-blue-300 shadow-xl' 
+                  ${isActive
+                    ? 'lg:flex-[3] bg-blue-50 border-blue-300 shadow-xl'
                     : 'lg:flex-[1] bg-white border-slate-100 hover:border-blue-200 shadow-md hover:shadow-lg'
                   }
                   ${isActive ? 'h-auto' : 'h-32 lg:h-auto'}
@@ -98,32 +98,33 @@ export default function Services() {
                 <div className="relative z-10 h-full p-6 flex flex-col lg:flex-row">
                   <div className={`flex items-center lg:items-start gap-4 transition-all duration-300 ${isActive ? 'lg:w-1/3 lg:flex-col' : 'w-full'}`}>
                     <div className={`p-3 rounded-2xl transition-all duration-300 ${isActive ? 'bg-blue-600 text-white mb-4' : 'bg-blue-100 text-blue-600'}`}>
-                      <Icon className="w-8 h-8" />
+                      <Icon className="w-12 h-12" />
                     </div>
-                    <div className="flex-1">
-                       <h3 className={`font-black leading-tight transition-all duration-300 ${isActive ? 'text-2xl text-blue-900 mb-2' : 'text-xl text-slate-800'}`}>
+                    <div className={`flex-1 ${isActive ? 'lg:flex-none' : ''}`}>
+                      <h3 className={`font-black leading-tight transition-all duration-300 ${isActive ? 'text-2xl text-blue-900 mb-2' : 'text-lg text-slate-800'}`}>
                         {service.title}
                       </h3>
                       {!isActive && (
                         <p className="text-sm text-slate-500 leading-snug hidden lg:block mt-2">{service.shortDesc}</p>
                       )}
                     </div>
+                    <div className="w-full max-w-[150px] shrink-0 p-2 bg-white rounded-2xl border border-blue-100 shadow-inner">
+                      <img src={service.image} alt={service.title} className="w-full h-auto object-contain" />
+                    </div>
                     <ChevronDown className={`w-6 h-6 text-blue-400 lg:hidden transition-transform duration-300 ${isActive ? 'rotate-180' : ''}`} />
                   </div>
 
                   <AnimatePresence>
                     {isActive && (
-                      <motion.div 
+                      <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
                         className="mt-6 lg:mt-0 lg:ml-8 lg:w-2/3 flex flex-col lg:flex-row items-center gap-6"
                       >
-                        <div className="w-full max-w-[200px] shrink-0 p-2 bg-white rounded-2xl border border-blue-100 shadow-inner">
-                          <img src={service.image} alt={service.title} className="w-full h-auto object-contain" />
-                        </div>
+
                         <div className="flex flex-col justify-between h-full py-2">
-                          <p className="text-slate-700 text-lg leading-relaxed mb-6">{service.fullDesc}</p>
+                          <p className="text-slate-700 text-base leading-relaxed mb-6">{service.fullDesc}</p>
                           <div>
                             <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white font-bold rounded-full text-lg shadow-md">
                               {service.price}
@@ -135,9 +136,9 @@ export default function Services() {
                   </AnimatePresence>
                 </div>
                 {!isActive && (
-                    <div className="absolute bottom-4 right-4 hidden lg:block bg-blue-100 p-2 rounded-full text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <ArrowRight className="w-5 h-5" />
-                    </div>
+                  <div className="absolute bottom-4 right-4 hidden lg:block bg-blue-100 p-2 rounded-full text-blue-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <ArrowRight className="w-5 h-5" />
+                  </div>
                 )}
               </motion.div>
             );
