@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { X, MessageCircle } from 'lucide-react';
-// Importamos el logo PNG
+// Asegúrate de que esta ruta sea correcta según tus archivos:
 import whatsappLogo from '../assets/whtsplogo.png'; 
 
 const FloatingWhatsApp = () => {
@@ -22,11 +22,10 @@ const FloatingWhatsApp = () => {
         
         {/* Mini ventana de chat */}
         {isOpen && (
-          <div className="absolute bottom-20 right-0 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-slate-100 overflow-hidden mb-4 animate-fade-in-up origin-bottom-right font-sans">
+          <div className="absolute bottom-20 right-0 w-80 sm:w-96 bg-white dark:bg-slate-900 rounded-2xl shadow-2xl border border-slate-100 dark:border-slate-700 overflow-hidden mb-4 animate-fade-in-up origin-bottom-right font-sans">
             <div className="bg-gradient-to-r from-green-500 to-emerald-600 p-4 flex items-center justify-between">
               <div className="flex items-center gap-3">
                 <div className="bg-white/20 p-1.5 rounded-full">
-                  {/* Usamos el PNG aquí también para consistencia */}
                   <img src={whatsappLogo} alt="WhatsApp" className="w-7 h-7 object-contain filter brightness-0 invert" />
                 </div>
                 <div>
@@ -42,10 +41,10 @@ const FloatingWhatsApp = () => {
               </button>
             </div>
             
-            <div className="p-6 bg-slate-50">
-              <div className="bg-white p-4 rounded-xl shadow-sm mb-4 relative border border-slate-100 text-left">
-                <div className="absolute -left-2 top-3 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-white"></div>
-                <p className="text-slate-700 text-sm leading-relaxed">
+            <div className="p-6 bg-slate-50 dark:bg-slate-950">
+              <div className="bg-white dark:bg-slate-800 p-4 rounded-xl shadow-sm mb-4 relative border border-slate-100 dark:border-slate-700 text-left">
+                <div className="absolute -left-2 top-3 w-0 h-0 border-t-8 border-t-transparent border-b-8 border-b-transparent border-r-8 border-r-white dark:border-r-slate-800"></div>
+                <p className="text-slate-700 dark:text-slate-200 text-sm leading-relaxed">
                   👋 ¡Hola! ¿Quieres impulsar tu negocio con una web profesional? Escríbenos para asesorarte.
                 </p>
               </div>
@@ -63,7 +62,7 @@ const FloatingWhatsApp = () => {
           </div>
         )}
 
-        {/* Botón principal con el PNG */}
+        {/* Botón principal */}
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="group relative"
@@ -72,8 +71,7 @@ const FloatingWhatsApp = () => {
           <span className="absolute inset-0 animate-ping-slow">
             <span className="absolute inset-0 rounded-full bg-green-500 opacity-30"></span>
           </span>
-          {/* Contenedor del logo PNG */}
-          <div className="relative bg-gradient-to-tr from-green-500 to-emerald-500 p-3 rounded-full shadow-xl transform group-hover:scale-110 transition-all duration-300 border-2 border-white">
+          <div className="relative bg-gradient-to-tr from-green-500 to-emerald-500 p-3 rounded-full shadow-xl transform group-hover:scale-110 transition-all duration-300 border-2 border-white dark:border-slate-800">
             <img 
               src={whatsappLogo} 
               alt="WhatsApp Logo" 
@@ -90,4 +88,5 @@ const FloatingWhatsApp = () => {
   );
 };
 
+// ESTA ES LA LÍNEA QUE TE FALTABA:
 export default FloatingWhatsApp;

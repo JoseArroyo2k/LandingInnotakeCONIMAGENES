@@ -8,7 +8,7 @@ export default function ValueProposition() {
       title: 'Hosting y Dominio .com GRATIS (1 año)',
       description: 'Te ahorras más de S/. 250 el primer año. Tu nombre en internet y el alojamiento corren por nuestra cuenta.',
       highlight: true,
-      color: 'bg-blue-600', // Paleta azul
+      color: 'bg-blue-600',
       emoji: '🎁'
     },
     {
@@ -63,30 +63,26 @@ export default function ValueProposition() {
   ];
 
   return (
-    <section id="beneficios" className="relative bg-white py-24 lg:py-32 overflow-hidden">
-      {/* Grid decorativo sutil */}
-      <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.02)_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
+    <section id="beneficios" className="relative bg-white dark:bg-slate-950 py-24 lg:py-32 overflow-hidden transition-colors duration-300">
+      <div className="absolute inset-0 bg-[linear-gradient(rgba(59,130,246,0.02)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.02)_1px,transparent_1px)] dark:bg-[linear-gradient(rgba(59,130,246,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(59,130,246,0.05)_1px,transparent_1px)] bg-[size:4rem_4rem]"></div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Encabezado */}
         <div className="text-center mb-20 max-w-4xl mx-auto animate-fade-in-up">
-          <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-50 rounded-full mb-6 border border-blue-100 shadow-sm">
-            <Sparkles className="w-5 h-5 text-blue-600" />
-            <span className="text-sm font-black text-blue-700 uppercase tracking-wider">Todo Incluido</span>
-            <CheckCircle className="w-5 h-5 text-blue-600" />
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-blue-50 dark:bg-slate-900 rounded-full mb-6 border border-blue-100 dark:border-slate-800 shadow-sm">
+            <Sparkles className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+            <span className="text-sm font-black text-blue-700 dark:text-blue-300 uppercase tracking-wider">Todo Incluido</span>
+            <CheckCircle className="w-5 h-5 text-blue-600 dark:text-blue-400" />
           </div>
           
-          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 mb-6 tracking-tight leading-tight">
-            ¿Qué recibes exactamente por tus <span className="text-blue-700">S/. 300</span>?
+          <h2 className="text-4xl sm:text-5xl lg:text-6xl font-black text-slate-900 dark:text-white mb-6 tracking-tight leading-tight">
+            ¿Qué recibes exactamente por tus <span className="text-blue-700 dark:text-blue-400">S/. 300</span>?
           </h2>
           
-          <p className="text-xl text-slate-600 leading-relaxed">
-            Sin letras chiquitas ni costos ocultos. Te entregamos una <strong className="text-blue-900">herramienta de venta completa</strong> lista para usar desde el primer día.
+          <p className="text-xl text-slate-600 dark:text-slate-300 leading-relaxed">
+            Sin letras chiquitas ni costos ocultos. Te entregamos una <strong className="text-blue-900 dark:text-white">herramienta de venta completa</strong> lista para usar.
           </p>
         </div>
 
-        {/* Grid de Beneficios */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-20">
           {benefits.map((benefit, index) => {
             const Icon = benefit.icon;
@@ -100,7 +96,7 @@ export default function ValueProposition() {
                 className={`group relative p-8 rounded-3xl border-2 transition-all duration-500 hover:-translate-y-2 hover:shadow-xl
                   ${benefit.highlight 
                     ? 'bg-blue-700 border-blue-700 text-white shadow-lg shadow-blue-700/20' 
-                    : 'bg-white border-slate-100 text-slate-600 hover:border-blue-200 shadow-sm'
+                    : 'bg-white dark:bg-slate-900 border-slate-100 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:border-blue-200 dark:hover:border-blue-900 shadow-sm'
                   }`}
               >
                 {/* Badge destacado */}
@@ -117,44 +113,20 @@ export default function ValueProposition() {
                   }`}
                 >
                   <Icon className="h-8 w-8" />
-                  <div className="absolute -top-2 -right-2 text-2xl">
-                    {benefit.emoji}
-                  </div>
+                  <div className="absolute -top-2 -right-2 text-2xl">{benefit.emoji}</div>
                 </div>
                 
-                <h3 className={`text-lg font-black mb-4 leading-tight ${benefit.highlight ? 'text-white' : 'text-slate-900'}`}>
+                <h3 className={`text-lg font-black mb-4 leading-tight ${benefit.highlight ? 'text-white' : 'text-slate-900 dark:text-white'}`}>
                   {benefit.title}
                 </h3>
                 
-                <p className={`text-sm leading-relaxed ${benefit.highlight ? 'text-blue-100' : 'text-slate-500'}`}>
+                <p className={`text-sm leading-relaxed ${benefit.highlight ? 'text-blue-100' : 'text-slate-500 dark:text-slate-400'}`}>
                   {benefit.description}
                 </p>
               </motion.div>
             );
           })}
         </div>
-
-        {/* Banner de Precio Final */}
-        <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            className="relative flex justify-center"
-        >
-          <div className="bg-blue-50 px-8 py-6 rounded-3xl border-2 border-blue-200 flex flex-col sm:flex-row items-center gap-4 shadow-lg text-center sm:text-left">
-            <div className="bg-blue-100 p-3 rounded-full">
-                <CheckCircle className="w-8 h-8 text-blue-600" />
-            </div>
-            <div>
-                <p className="text-lg font-bold text-blue-900 leading-tight">
-                Pago único de <span className="text-3xl font-black text-blue-700">S/. 300</span>
-                </p>
-                <p className="text-blue-600 font-medium">
-                Sin mensualidades el primer año. Renovación anual de hosting/dominio económica.
-                </p>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

@@ -1,31 +1,43 @@
-import { useState } from 'react';
-import { Send, CheckCircle, AlertCircle, Sparkles, MessageSquare } from 'lucide-react';
+import { useState, useRef } from 'react';
+import { Send, CheckCircle, AlertCircle, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
+// Importamos EmailJS
+import emailjs from '@emailjs/browser';
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    whatsapp: '',
-    message: ''
-  });
+  const form = useRef<HTMLFormElement>(null);
+
+  // Estados del formulario
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const sendEmail = (e: React.FormEvent) => {
     e.preventDefault();
     setStatus('loading');
     setErrorMessage('');
 
+    // CREDENCIALES EXACTAS (Según tus capturas)
+    const SERVICE_ID = 'service_g155gpe';
+    const TEMPLATE_ID = 'template_bmt9rjd';
+    const PUBLIC_KEY = 'BWI4EasGV-voESPmL';
+
+    if (form.current) {
+      emailjs.sendForm(SERVICE_ID, TEMPLATE_ID, form.current, PUBLIC_KEY)
+        .then((result) => {
+            console.log("Enviado:", result.text);
+            setStatus('success');
+            // Limpiar el formulario
+            form.current?.reset(); 
+        }, (error) => {
+            console.error("Error EmailJS:", error);
+            setStatus('error');
+            setErrorMessage('Hubo un error al enviar. Revisa la consola (F12) para más detalles.');
+        });
     }
-    
+  };
 
   return (
-    <section id="contact-form" className="relative py-24 overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800">
+    <section id="contacto" className="relative py-24 overflow-hidden bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 dark:from-slate-900 dark:via-blue-900 dark:to-slate-900 transition-colors duration-300">
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <div className="absolute top-0 left-0 w-full h-full bg-opacity-10 opacity-10"></div>
         <motion.div animate={{ y: [0, -20, 0] }} transition={{ duration: 5, repeat: Infinity }} className="absolute top-20 right-20 w-64 h-64 bg-purple-500/30 rounded-full blur-3xl" />
@@ -42,29 +54,72 @@ export default function ContactForm() {
             <p className="text-xl text-blue-100">Te contactaremos en menos de 24 horas.</p>
           </div>
 
-          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} className="bg-white rounded-[2.5rem] shadow-2xl p-8 md:p-10 relative overflow-hidden">
+          <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} className="bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-2xl p-8 md:p-10 relative overflow-hidden transition-colors duration-300">
             <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500"></div>
-            {status === 'success' && <div className="mb-6 p-4 bg-green-50 text-green-800 rounded flex gap-2"><CheckCircle /> Enviado con éxito</div>}
-            {status === 'error' && <div className="mb-6 p-4 bg-red-50 text-red-800 rounded flex gap-2"><AlertCircle /> {errorMessage}</div>}
             
-            <form onSubmit={handleSubmit} className="space-y-5">
+            {status === 'success' && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 p-4 bg-green-50 text-green-800 rounded-xl flex gap-2 items-center font-bold">
+                <CheckCircle className="text-green-600" /> 
+                ¡Mensaje enviado! Te escribiremos pronto.
+              </motion.div>
+            )}
+            
+            {status === 'error' && (
+              <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mb-6 p-4 bg-red-50 text-red-800 rounded-xl flex gap-2 items-center font-bold">
+                <AlertCircle className="text-red-600" /> 
+                {errorMessage}
+              </motion.div>
+            )}
+            
+            <form ref={form} onSubmit={sendEmail} className="space-y-5">
               <div>
-                <label className="block text-sm font-bold text-slate-700 mb-2">Nombre</label>
-                <input name="name" required value={formData.name} onChange={handleChange} className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-100 rounded-xl outline-none focus:border-blue-500" placeholder="Juan Pérez" disabled={status === 'loading'} />
+                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Nombre</label>
+                <input 
+                    name="name" 
+                    type="text"
+                    required 
+                    className="w-full px-5 py-4 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-colors" 
+                    placeholder="Juan Pérez" 
+                />
               </div>
               <div>
-                <label className="block text-sm font-bold text-slate-700 mb-2">Email</label>
-                <input name="email" type="email" required value={formData.email} onChange={handleChange} className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-100 rounded-xl outline-none focus:border-blue-500" placeholder="juan@empresa.com" disabled={status === 'loading'} />
+                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Email</label>
+                <input 
+                    name="email" 
+                    type="email" 
+                    required 
+                    className="w-full px-5 py-4 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-colors" 
+                    placeholder="juan@empresa.com" 
+                />
               </div>
               <div>
-                <label className="block text-sm font-bold text-slate-700 mb-2">WhatsApp</label>
-                <input name="whatsapp" type="tel" required value={formData.whatsapp} onChange={handleChange} className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-100 rounded-xl outline-none focus:border-blue-500" placeholder="+51 999 999 999" disabled={status === 'loading'} />
+                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">WhatsApp</label>
+                <input 
+                    name="phone"  // CAMBIADO PARA COINCIDIR CON TU PLANTILLA {{phone}}
+                    type="tel" 
+                    required 
+                    className="w-full px-5 py-4 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl outline-none focus:border-blue-500 dark:focus:border-blue-500 transition-colors" 
+                    placeholder="+51 999 999 999" 
+                />
               </div>
               <div>
-                <label className="block text-sm font-bold text-slate-700 mb-2">Mensaje</label>
-                <textarea name="message" rows={3} value={formData.message} onChange={handleChange} className="w-full px-5 py-4 bg-slate-50 border-2 border-slate-100 rounded-xl outline-none focus:border-blue-500 resize-none" placeholder="Opcional..." disabled={status === 'loading'} />
+                <label className="block text-sm font-bold text-slate-700 dark:text-slate-300 mb-2">Mensaje</label>
+                <textarea 
+                    name="message" 
+                    rows={3} 
+                    className="w-full px-5 py-4 bg-slate-50 dark:bg-slate-800 border-2 border-slate-100 dark:border-slate-700 text-slate-900 dark:text-white rounded-xl outline-none focus:border-blue-500 dark:focus:border-blue-500 resize-none transition-colors" 
+                    placeholder="Opcional..." 
+                />
               </div>
-              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} type="submit" disabled={status === 'loading'} className="w-full bg-blue-600 text-white font-black py-4 rounded-xl shadow-lg flex justify-center gap-2">
+              
+              <motion.button 
+                whileHover={{ scale: 1.02 }} 
+                whileTap={{ scale: 0.98 }} 
+                type="submit" 
+                disabled={status === 'loading'} 
+                className={`w-full font-black py-4 rounded-xl shadow-lg flex justify-center gap-2 text-white transition-all
+                  ${status === 'loading' ? 'bg-slate-400 cursor-not-allowed' : 'bg-blue-600 hover:bg-blue-500'}`}
+              >
                 {status === 'loading' ? 'Enviando...' : <><Send className="w-5 h-5"/> Solicitar Consulta Gratis</>}
               </motion.button>
             </form>
